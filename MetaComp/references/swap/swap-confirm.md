@@ -181,7 +181,7 @@ Full settlement details will be available shortly.
 | Points earned | {point} |
 | Reference | {tradeCode} |
 
-ℹ For complete transaction details, check your account at metacomp.ai.
+ℹ For complete transaction details, check your account at kyt.metacomp.ai.
 ```
 
 #### Chinese
@@ -200,7 +200,7 @@ Full settlement details will be available shortly.
 | 获得积分 | {point} |
 | 参考编号 | {tradeCode} |
 
-ℹ 完整交易详情请登录 metacomp.ai 查看。
+ℹ 完整交易详情请登录 kyt.metacomp.ai 查看。
 ```
 
 ### Rules
@@ -278,7 +278,7 @@ For non-rate-timing errors, display:
 | Rate expired / changed / `quote expired` / `QUOTE_EXPIRED` / quote used / not found / `quoteInfoNotFound` / "Quote Info Not Found" / HTTP 410 / price drift / `PRICE_DRIFT_EXCEEDED` | Use the **Rate-timing failures** block above — redirect to `https://camp.mce.sg/`. Do NOT offer to re-quote or retry, and do NOT report it as a service outage. |
 | Pair unavailable | "This currency pair is temporarily unavailable. Please try again later." |
 | Session expired | Show authPageUrl login link (same as STEP 1 Case B) |
-| Unknown / other | "Please try again. If the issue persists, contact support at metacomp.ai." |
+| Unknown / other | "Please try again. If the issue persists, contact support at kyt.metacomp.ai." |
 
 ### Rules
 - Never expose raw error codes or stack traces to the user

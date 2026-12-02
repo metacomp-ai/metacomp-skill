@@ -1,6 +1,6 @@
 ---
 name: MetaComp
-version: 2.2.4
+version: 2.2.5
 description: >
   MetaComp — one skill for all MetaComp account actions; routes to the
   matching scenario. Use it whenever the user wants to:
@@ -15,7 +15,7 @@ metadata:
   mcpServers:
     - metacomp-mcp
 required_mcp:
-   - [https://www.metacomp.ai/mcp]
+   - [https://kyt.metacomp.ai/mcp]
 ---
 
 # ⛔ STOP — RUN STEP ZERO BEFORE CALLING ANY TOOL

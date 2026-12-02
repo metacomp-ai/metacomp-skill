@@ -17,9 +17,9 @@ to talk to the matching MetaComp environment.
 
 | Zip | Backend it points to |
 |---|---|
-| `MetaComp-demo-<version>.zip`    | `https://demo.metacomp.ai` |
-| `MetaComp-sandbox-<version>.zip` | `https://sandbox.metacomp.ai` |
-| `MetaComp-prod-<version>.zip`    | `https://www.metacomp.ai` (production) |
+| `MetaComp-demo-<version>.zip`    | `https://kyt.demo.metacomp.ai` |
+| `MetaComp-sandbox-<version>.zip` | `https://kyt.sandbox.metacomp.ai` |
+| `MetaComp-prod-<version>.zip`    | `https://kyt.metacomp.ai` (production) |
 
 ### Install
 
@@ -52,7 +52,7 @@ The skill uses the **`metacomp-mcp`** connector.
 
 1. In Claude, open *Customize → Connectors → +* and add a custom connector named
    `metacomp-mcp`, using the `/mcp` URL for the environment your downloaded zip
-   targets — for production that is `https://www.metacomp.ai/mcp`.
+   targets — for production that is `https://kyt.metacomp.ai/mcp`.
 2. Connect and authorize with an `sk-...` API key issued for that environment.
 3. Re-send the request. A 401 after connecting means the key must be
    re-authorized or reissued.
