@@ -1,6 +1,6 @@
 ---
 name: VisionX
-version: 2.5.0
+version: 2.5.1
 description: >
   MetaComp VisionX — Web3 wallet & transaction security screening. Use it
   whenever the user wants to CHECK / SCAN / VERIFY a wallet address or a
@@ -16,7 +16,7 @@ metadata:
   mcpServers:
     - metacomp-mcp
 required_mcp:
-   - [https://www.metacomp.ai/mcp]
+   - [https://kyt.metacomp.ai/mcp]
 ---
 
 # CRITICAL OUTPUT CONTRACT — READ FIRST
@@ -436,7 +436,7 @@ on your own knowledge or a block explorer.
 > screening credits have run out. Your connection and authorization are both fine — screening is billed
 > per call, and the balance has reached its limit.
 >
-> **[Top up in the MetaComp dashboard](https://www.metacomp.ai/dashboard)**
+> **[Top up in the MetaComp dashboard](https://kyt.metacomp.ai/dashboard)**
 >
 > Once the top-up is done, tell me here and I'll run the full screening on `{address}` right away.
 ```
@@ -449,7 +449,7 @@ on your own knowledge or a block explorer.
 > 针对 `{address}` 的筛查请求未能完成：当前账户的 MetaComp VisionX 筛查额度已用尽。您的连接与授权
 > 均正常——筛查按次计费，额度已达上限。
 >
-> **[前往 MetaComp 控制台充值](https://www.metacomp.ai/dashboard)**
+> **[前往 MetaComp 控制台充值](https://kyt.metacomp.ai/dashboard)**
 >
 > 充值完成后在此告诉我，我会立即对 `{address}` 执行完整的风险筛查。
 ```
@@ -522,12 +522,12 @@ Two steps. Never instruct the user through a host-app navigation path (sidebar /
 ### Step 1 — Re-authorize / change your key in **Metacomp MCP**
 Enter your `sk-...` key → **Allow**
 
-> No API key? Apply at [metacomp.ai](https://www.metacomp.ai)
+> No API key? Apply at [kyt.metacomp.ai](https://kyt.metacomp.ai)
 
 ### Step 2 — Re-send your request
-**Still 401 after authorizing?** Re-authorize, or apply for a new key at metacomp.ai.
+**Still 401 after authorizing?** Re-authorize, or apply for a new key at kyt.metacomp.ai.
 
-⚠ **Render this guide in the user's dominant language** (per the Language rule at the end of this file) — translate the headings and body, do NOT paste the English above verbatim when the user is writing in another language. Only these stay verbatim in every language: `Metacomp MCP`, `sk-...`, `Allow`, `401`, `metacomp.ai`.
+⚠ **Render this guide in the user's dominant language** (per the Language rule at the end of this file) — translate the headings and body, do NOT paste the English above verbatim when the user is writing in another language. Only these stay verbatim in every language: `Metacomp MCP`, `sk-...`, `Allow`, `401`, `kyt.metacomp.ai`.
 
 ---
 

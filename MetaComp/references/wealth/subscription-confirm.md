@@ -142,7 +142,7 @@ Display when `fip_subscribe` returns `success: false`.
 | 金额低于起购 / 无效 Amount invalid | "请调整金额后重试。" |
 | 会话过期 Session expired | 展示 `authPageUrl` 登录链接（同 Token Guard，见 SKILL.md）。 |
 | 资格变化 Eligibility changed | "您的认购资格可能已发生变化，请重新开始流程。" |
-| 其他 / 未知 Unknown | "请稍后重试。如问题持续，请联系 metacomp.ai 客服。" |
+| 其他 / 未知 Unknown | "请稍后重试。如问题持续，请联系 kyt.metacomp.ai 客服。" |
 
 ### Rules
 

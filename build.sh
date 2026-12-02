@@ -7,17 +7,19 @@
 #   ./build.sh <dev|demo|uat|prod|sandbox>
 #
 # For each skill in SKILLS, copies it into build/<env>/<skill>/, rewrites every
-# metacomp.ai subdomain and the camp.mce.sg business-operations portal host to
-# the target environment, then writes dist/<env>/<Skill>-<env>.zip.
+# metacomp.ai subdomain (one or more labels deep) and the camp.mce.sg
+# business-operations portal host to the target environment, then writes
+# dist/<env>/<Skill>-<env>.zip.
 #
 # Host mapping:
-#   dev -> dev.metacomp.ai      demo -> demo.metacomp.ai   uat -> uat.metacomp.ai
-#   sandbox -> sandbox.metacomp.ai                          prod -> www.metacomp.ai
+#   dev -> kyt.dev.metacomp.ai   demo -> kyt.demo.metacomp.ai   uat -> kyt.uat.metacomp.ai
+#   sandbox -> kyt.sandbox.metacomp.ai                           prod -> kyt.metacomp.ai
 # Camp portal mapping:
 #   dev -> dev-camp-client.mce.sg   demo -> camp.demo.mce.sg   uat -> camp.test.mce.sg
 #   sandbox -> camp.sandbox.mce.sg                            prod -> camp.mce.sg
 #
-# The metacomp.ai match requires a leading `<subdomain>.`, so the bare display
+# The metacomp.ai match requires at least one leading `<label>.` and eats every
+# subdomain label (kyt.dev.metacomp.ai is replaced whole), so the bare display
 # text `metacomp.ai` (no subdomain) is left untouched; other hosts
 # (github.com, cdn.jsdelivr.net) are unaffected.
 
@@ -30,11 +32,11 @@ fi
 
 ENV_NAME="$1"
 case "$ENV_NAME" in
-  dev)     TARGET_HOST="dev.metacomp.ai";     CAMP_HOST="dev-camp-client.mce.sg" ;;
-  demo)    TARGET_HOST="demo.metacomp.ai";    CAMP_HOST="camp.demo.mce.sg" ;;
-  uat)     TARGET_HOST="uat.metacomp.ai";     CAMP_HOST="camp.test.mce.sg" ;;
-  sandbox) TARGET_HOST="sandbox.metacomp.ai"; CAMP_HOST="camp.sandbox.mce.sg" ;;
-  prod)    TARGET_HOST="www.metacomp.ai";     CAMP_HOST="camp.mce.sg" ;;
+  dev)     TARGET_HOST="kyt.dev.metacomp.ai";     CAMP_HOST="dev-camp-client.mce.sg" ;;
+  demo)    TARGET_HOST="kyt.demo.metacomp.ai";    CAMP_HOST="camp.demo.mce.sg" ;;
+  uat)     TARGET_HOST="kyt.uat.metacomp.ai";     CAMP_HOST="camp.test.mce.sg" ;;
+  sandbox) TARGET_HOST="kyt.sandbox.metacomp.ai"; CAMP_HOST="camp.sandbox.mce.sg" ;;
+  prod)    TARGET_HOST="kyt.metacomp.ai";         CAMP_HOST="camp.mce.sg" ;;
   *)
     echo "Error: unknown env '$ENV_NAME' (use dev|demo|uat|prod|sandbox)" >&2
     exit 1
@@ -77,14 +79,16 @@ PY
 
 rewrite_urls() {
   # Two host rewrites over every text file under $1:
-  #   1. <subdomain>.metacomp.ai -> TARGET_HOST  (bare metacomp.ai untouched)
+  #   1. <subdomain>.metacomp.ai -> TARGET_HOST. ([A-Za-z0-9-]+\.)+ eats every
+  #      subdomain label, so a two-level host such as kyt.dev.metacomp.ai is
+  #      replaced whole; bare metacomp.ai and support@metacomp.ai are untouched.
   #   2. camp.mce.sg             -> CAMP_HOST
   local dir="$1"
   find "$dir" -type f \
     \( -name '*.md' -o -name '*.json' -o -name '*.txt' -o -name '*.yaml' -o -name '*.yml' \) \
     -print0 \
     | xargs -0 -r sed -i -E \
-        -e "s|[A-Za-z0-9-]+\.metacomp\.ai|${TARGET_HOST}|g" \
+        -e "s|([A-Za-z0-9-]+\.)+metacomp\.ai|${TARGET_HOST}|g" \
         -e "s|camp\.mce\.sg|${CAMP_HOST}|g"
 }
 

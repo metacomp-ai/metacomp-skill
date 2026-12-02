@@ -38,7 +38,7 @@ Example response:
 ```json
 {
   "success": false,
-  "authPageUrl": "https://www.metacomp.ai/auth/metacomp/login",
+  "authPageUrl": "https://kyt.metacomp.ai/auth/metacomp/login",
   "msg": "Invalid token"
 }
 ```
@@ -79,9 +79,9 @@ Two steps. Never instruct the user through a host-app navigation path (sidebar /
 ### Step 1 — Re-authorize / change your key in **Metacomp MCP**
 Enter your `sk-...` API key → **Allow**
 
-> No API key? Apply at [metacomp.ai](https://www.metacomp.ai)
+> No API key? Apply at [kyt.metacomp.ai](https://kyt.metacomp.ai)
 
 ### Step 2 — Re-send your request
-**Still 401 after authorizing?** Re-authorize, or apply for a new key at metacomp.ai.
+**Still 401 after authorizing?** Re-authorize, or apply for a new key at kyt.metacomp.ai.
 
-⚠ **Render this guide in the user's dominant language** (per the Language rule in `SKILL.md`) — translate the headings and body, do NOT paste the English above verbatim when the user is writing in another language. Only these stay verbatim in every language: `Metacomp MCP`, `sk-...`, `Allow`, `401`, `metacomp.ai`.
+⚠ **Render this guide in the user's dominant language** (per the Language rule in `SKILL.md`) — translate the headings and body, do NOT paste the English above verbatim when the user is writing in another language. Only these stay verbatim in every language: `Metacomp MCP`, `sk-...`, `Allow`, `401`, `kyt.metacomp.ai`.
